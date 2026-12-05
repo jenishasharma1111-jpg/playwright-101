@@ -1,3 +1,4 @@
+
 version: "0.1"
 
 runson: win
@@ -10,8 +11,12 @@ pre:
   - npm ci
   - npx playwright install chromium
 
-testSuites:
-  - npx playwright test --project=chromium --workers=1
+testDiscovery:
+  type: raw
+  mode: dynamic
+  command: grep -lr 'test' tests
+
+testRunnerCommand: npx playwright test $test --project=chromium --workers=1
 
 report: true
 
