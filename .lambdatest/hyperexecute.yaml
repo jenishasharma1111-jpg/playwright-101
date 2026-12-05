@@ -18,9 +18,11 @@ pre:
 testDiscovery:
   type: raw
   mode: dynamic
-  command: powershell -NoProfile -Command "Get-ChildItem tests -Recurse -Filter '*.spec.ts' | ForEach-Object { $_.FullName }"
+  command: cmd /c "dir /s /b tests\*.spec.ts"
 
-testRunnerCommand: npx playwright test "$test" --project=chromium --workers=1
+testRunnerCommand: npx playwright test $test --project=chromium --workers=1
+
+testRunnerExecutor: bat
 
 report: true
 
