@@ -18,9 +18,9 @@ pre:
 testDiscovery:
   type: raw
   mode: dynamic
-  command: powershell -Command "Get-ChildItem tests -Recurse -Filter '*.spec.ts' | ForEach-Object { $_.FullName }"
+  command: powershell -NoProfile -Command "Get-ChildItem tests -Recurse -Filter '*.spec.ts' | ForEach-Object { $_.FullName }"
 
-testRunnerCommand: npx playwright test $test --project=chromium --workers=1
+testRunnerCommand: npx playwright test "$test" --project=chromium --workers=1
 
 report: true
 
