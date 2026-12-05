@@ -7,6 +7,10 @@ autosplit: true
 
 concurrency: 1
 
+runtime:
+  language: node
+  version: "22"
+
 pre:
   - npm ci
   - npx playwright install chromium
@@ -14,7 +18,7 @@ pre:
 testDiscovery:
   type: raw
   mode: dynamic
-  command: grep -lr 'test' tests
+  command: powershell -Command "Get-ChildItem tests -Recurse -Filter '*.spec.ts' | ForEach-Object { $_.FullName }"
 
 testRunnerCommand: npx playwright test $test --project=chromium --workers=1
 
