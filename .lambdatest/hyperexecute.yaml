@@ -1,0 +1,23 @@
+version: "0.1"
+
+runson: win
+
+autosplit: true
+
+concurrency: 1
+
+pre:
+  - npm ci
+  - npx playwright install chromium
+
+testSuites:
+  - npx playwright test --project=chromium --workers=1
+
+report: true
+
+partialReports:
+  frameworkName: playwright
+  location: playwright-report
+  type: html
+
+jobLabel: [playwright, typescript, windows]
