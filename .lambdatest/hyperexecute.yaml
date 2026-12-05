@@ -17,8 +17,8 @@ pre:
 
 testDiscovery:
   type: raw
-  mode: dynamic
-  command: cmd /c "dir /s /b tests\*.spec.ts"
+  mode: remote
+  command: grep -lr 'test' tests
 
 testRunnerCommand: npx playwright test $test --project=chromium --workers=1
 
