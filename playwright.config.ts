@@ -11,7 +11,7 @@ export default defineConfig({
   use: {
     trace: 'on',
     screenshot: 'on',
-    video: 'on',
+    video: 'off',
   },
 
   projects: [

@@ -27,10 +27,10 @@ test('Verify Input Form Submit', async ({ page }) => {
   await expect(nameField).toHaveJSProperty('validity.valid', false);
 
   // Fill required fields
-  await nameField.fill('Jenisha Sharma');
+  await nameField.fill('Alex Morgan');
 
   await form.getByRole('textbox', { name: 'Email*' })
-    .fill('jenisha@example.com');
+    .fill('alex.morgan@example.com');
 
   await form.getByRole('textbox', { name: 'Password*' })
     .fill('Test@12345');
